@@ -1,0 +1,148 @@
+/* Stage: the dark doorway the picture sits in. An entablature above, fluted pilasters at the sides. */
+.stage {
+  padding: 0 32px;
+  background:
+    var(--fluting) left top / 32px 100% no-repeat,
+    var(--fluting) right top / 32px 100% no-repeat,
+    var(--night);
+  border-bottom: 10px solid var(--stone);
+  box-shadow: inset 0 -1px 0 var(--stone-dark);
+}
+
+.stage::before {
+  content: '';
+  display: block;
+  height: 20px;
+  margin: 0 -32px;
+  background: linear-gradient(#e6dfd0 0 6px, var(--stone) 6px 12px, #c7bca5 12px 18px, var(--stone-dark) 18px);
+}
+
+.stage-frame {
+  position: relative;
+  width: min(100%, calc((100vh - var(--bar-height) - 140px) * 16 / 9));
+  min-height: 160px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.stage-frame canvas { display: block; width: 100%; aspect-ratio: 16 / 9; touch-action: none; }
+.stage-frame canvas.orbits { cursor: grab; }
+
+.stage-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 90px 28px 22px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.74));
+  color: var(--night-text);
+  pointer-events: none;
+}
+
+.stage-title h1 { font-size: 36px; line-height: 1.15; text-shadow: 0 2px 8px rgb(0 0 0 / 0.6); }
+.stage-title p { margin: 8px 0 0; max-width: 64ch; font-size: 17px; color: #ddd6c8; }
+
+.split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.split-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font-size: 16px;
+  cursor: ew-resize;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.split-label {
+  position: absolute;
+  top: 16px;
+  padding: 3px 10px;
+  background: rgb(0 0 0 / 0.62);
+  color: var(--night-text);
+  font: 12px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.split-label.off { left: 16px; }
+.split-label.on { right: 16px; }
+.has-rail .split-label.on { right: calc(var(--rail-width) + 32px); }
+.has-rail .stage-title { padding-right: calc(var(--rail-width) + 48px); }
+
+/* Control rail: a fixed column on the right edge of the picture. */
+.rail {
+  color-scheme: dark;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: var(--rail-width);
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  background: rgb(20 18 15 / 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--night-line);
+  border-top: 2px solid var(--bronze);
+  color: var(--night-text);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.control { display: grid; gap: 4px; }
+.control label { font-size: 12px; color: var(--night-dim); }
+.control-toggle { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.control select { width: 100%; padding: 5px 6px; background: var(--night); color: var(--night-text); border: 1px solid var(--night-line); font: inherit; }
+.slider { display: grid; grid-template-columns: minmax(0, 1fr) 4ch; gap: 8px; align-items: center; }
+.slider input { width: 100%; accent-color: var(--bronze); }
+.control input[type='checkbox'] { accent-color: var(--bronze); }
+.slider output { font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+
+.stage-caption { margin: 0; padding: 8px 28px 10px; text-align: center; color: var(--night-dim); font: 13px var(--sans); }
+
+.stage-error { margin: 0; padding: 20px 28px 140px; white-space: pre-wrap; color: #ff9a9a; font-size: 12px; }
+
+/* Text: the prose beside the fixed facts. */
+.term-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px;
+  max-width: 1160px;
+  padding: 44px 40px 72px;
+}
+
+.prose { max-width: 66ch; font-size: 17px; line-height: 1.7; }
+.prose p { margin: 0 0 16px; }
+.prose code { padding: 1px 5px; background: var(--marble-shade); border: 1px solid var(--stone); font-size: 14px; }
+
+.facts { margin: 0; border-top: 3px double var(--stone-dark); }
+.fact { padding: 12px 0; border-bottom: 1px solid var(--stone); }
+.fact dt { font: 12px var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze-ink); }
+.fact dd { margin: 4px 0 0; font-size: 15px; }
+.fact ul { list-style: none; margin: 0; padding: 0; }
+
+@media (max-width: 1200px) {
+  .term-text { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+
+@media (max-width: 900px) {
+  .rail { position: static; width: auto; border-width: 1px 0 0; }
+  .has-rail .stage-title { padding-right: 28px; }
+  .has-rail .split-label.on { right: 16px; }
+}

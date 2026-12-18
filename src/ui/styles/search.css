@@ -1,0 +1,40 @@
+/* The search field and the list of matches that drops below it. */
+.search { position: relative; }
+
+.search input {
+  width: 100%;
+  padding: 7px 12px;
+  background: var(--marble);
+  color: var(--ink);
+  border: 1px solid var(--stone);
+  border-radius: 2px;
+  font: 15px var(--serif);
+}
+
+.search input:focus { outline: 2px solid var(--aegean); outline-offset: -1px; }
+
+.search-results {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--marble);
+  border: 1px solid var(--stone);
+  box-shadow: 0 8px 24px rgb(40 30 20 / 0.16);
+}
+
+.search-results a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 6px 12px;
+  color: var(--ink);
+}
+
+.search-results a:hover { background: var(--aegean-wash); text-decoration: none; }
+.search-results .where, .search-results .empty { color: var(--ink-dim); font-size: 13px; }
+.search-results .empty { padding: 6px 12px; }
