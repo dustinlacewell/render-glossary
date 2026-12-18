@@ -25,7 +25,7 @@ async function demoSheet(session: Session, id: string, mode: string): Promise<Bu
 /** The real page, after its picture has had time to settle. */
 async function pageShot({ page, base }: Session, termId: string): Promise<Buffer> {
   await page.goto('about:blank');
-  await page.goto(`${base}#/${termId === 'home' ? '' : termId}`);
+  await page.goto(`${base}${termId === 'home' ? '' : termId}`);
   await page.waitForTimeout(2500);
   return page.screenshot({ type: 'jpeg', quality: 85 });
 }

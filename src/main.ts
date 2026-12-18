@@ -8,6 +8,7 @@ import { loadCatalog } from './catalog/load.ts';
 import { demos } from './demos/registry.ts';
 import { shaderLib } from './shaderlib/lib.ts';
 import { el } from './ui/dom.ts';
+import { metaOf } from './ui/pageMeta.ts';
 import { type Page, pageFor } from './ui/pages.ts';
 import { placeOf } from './ui/place.ts';
 import { onRoute } from './ui/router.ts';
@@ -29,6 +30,7 @@ onRoute((route) => {
   view.replaceChildren(page.element);
   view.scrollTop = 0;
   bar.show(place);
+  document.title = metaOf(place).title;
   // The Library is the front door. It has its own title and search, so it shows no top bar.
   app.classList.toggle('front', place.kind === 'library');
 });

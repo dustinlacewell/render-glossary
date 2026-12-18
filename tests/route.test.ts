@@ -3,17 +3,18 @@ import type { Catalog, Term } from '../src/catalog/types.ts';
 import { placeOf } from '../src/ui/place.ts';
 import { parseRoute, termHref, volumeHref } from '../src/ui/route.ts';
 
-test('an empty hash is the library', () => {
-  for (const hash of ['', '#', '#/', '#//']) expect(parseRoute(hash)).toEqual({ kind: 'library' });
+test('an empty path is the library', () => {
+  for (const path of ['', '/', '//']) expect(parseRoute(path)).toEqual({ kind: 'library' });
 });
 
 test('a volume lives under volume/', () => {
-  expect(parseRoute('#/volume/shadows')).toEqual({ kind: 'volume', categoryId: 'shadows' });
+  expect(parseRoute('/volume/shadows')).toEqual({ kind: 'volume', categoryId: 'shadows' });
+  expect(parseRoute('/volume/shadows/')).toEqual({ kind: 'volume', categoryId: 'shadows' });
 });
 
 test('any other path is a term, even one that shares a category id', () => {
-  expect(parseRoute('#/ray-tracing')).toEqual({ kind: 'term', termId: 'ray-tracing' });
-  expect(parseRoute('#/shadow-mapping')).toEqual({ kind: 'term', termId: 'shadow-mapping' });
+  expect(parseRoute('/ray-tracing')).toEqual({ kind: 'term', termId: 'ray-tracing' });
+  expect(parseRoute('/shadow-mapping')).toEqual({ kind: 'term', termId: 'shadow-mapping' });
 });
 
 test('the hrefs parse back to their route', () => {
@@ -34,16 +35,16 @@ const catalog: Catalog = {
 };
 
 test('a volume route finds its numbered volume', () => {
-  const place = placeOf(parseRoute('#/volume/ray-tracing'), catalog);
+  const place = placeOf(parseRoute('/volume/ray-tracing'), catalog);
   expect(place.kind === 'volume' && place.volume.number).toBe(2);
 });
 
 test('a term route finds the term and its volume', () => {
-  const place = placeOf(parseRoute('#/shadow-mapping'), catalog);
+  const place = placeOf(parseRoute('/shadow-mapping'), catalog);
   expect(place.kind === 'term' && [place.term.id, place.volume.category.id]).toEqual(['shadow-mapping', 'shadows']);
 });
 
 test('an unknown term or volume is the library', () => {
-  expect(placeOf(parseRoute('#/volume/nothing'), catalog)).toEqual({ kind: 'library' });
-  expect(placeOf(parseRoute('#/nothing'), catalog)).toEqual({ kind: 'library' });
+  expect(placeOf(parseRoute('/volume/nothing'), catalog)).toEqual({ kind: 'library' });
+  expect(placeOf(parseRoute('/nothing'), catalog)).toEqual({ kind: 'library' });
 });

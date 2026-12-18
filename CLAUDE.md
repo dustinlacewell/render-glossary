@@ -67,5 +67,13 @@ prove the picture is right. Only a look does.
 A push to `main` runs `.github/workflows/pages.yml`. It type-checks, runs the tests, builds, and
 publishes `dist/` to GitHub Pages. The site is served at `rendering.ldlework.com`. That name is set
 in the repository's Pages settings and as a CNAME record in Cloudflare that points to
-`dustinlacewell.github.io`. The workflow does not draw stills: run `wm stills` and commit
-`public/stills/` when a start picture changes.
+`dustinlacewell.github.io`. The workflow does not draw pictures. Run `wm stills` when a start picture changes, and
+`wm social` when the landing page changes, and commit `public/`.
+
+## Addresses and link previews
+
+Every page has a real address: `/` is the library, `/volume/<category id>` a volume, `/<term id>`
+a term. `src/ui/route.ts` owns them. The app is one script, but the build writes one HTML file
+for each page (`tools/vite-pages.ts`), with that page's title, description and preview picture
+from `src/ui/pageMeta.ts`. A link preview reads only that HTML. The build also writes
+`sitemap.xml`, `robots.txt` and a `404.html` that loads the app.
